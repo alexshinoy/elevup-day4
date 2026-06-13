@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Light Theme Variables */
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-body: #f8fafc;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --input-bg: #ffffff;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    /* Dark Theme Variables */
+    --bg-body: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.9);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --input-bg: #1e293b;
+    --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+    padding: 20px;
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    transition: 0.3s;
+}
+
+/* Auth Cards */
+.form-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(15px);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Wide Card for Horizontal Signup */
+.wide-card {
+    max-width: 850px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header { text-align: center; margin-bottom: 25px; }
+.header h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+.header p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* Social Login Buttons */
+.social-login {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.social-btn img { width: 18px; height: 18px; }
+.social-btn i { font-size: 18px; }
+
+.social-btn:hover {
+    background: rgba(125, 125, 125, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Form Layouts */
+.grid-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    grid-column: span 2;
+}
+
+.divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.divider span { padding: 0 15px; }
+
+/* Input Styling */
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.password-wrapper { position: relative; }
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-main);
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+/* Password Strength Meter */
+.strength-meter {
+    height: 4px;
+    background: var(--border);
+    margin-top: 10px;
+    border-radius: 2px;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0;
+    transition: 0.4s ease;
+}
+
+/* Primary Button */
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px rgba(79, 70, 229, 0.4);
+}
+
+/* Form Options */
+
+
+.form-options {
+    display: flex;
+    flex-direction: column; /* This forces them onto separate lines */
+    align-items: flex-start; /* Aligns both items to the left */
+    gap: 12px; /* Adds space between the checkbox and the link */
+    width: 100%;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+.form-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px; 
+    margin-bottom: 0; 
+    font-weight: 400; 
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.form-options label input {
+    margin: 0; 
+    cursor: pointer;
+}
+
+.form-options a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.form-options a:hover {
+    text-decoration: underline;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e293b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    transition: 0.5s;
+    z-index: 1000;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Footer Links */
+.footer { text-align: center; margin-top: 25px; grid-column: span 2; }
+.footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+/* Utilities */
+.text-center {
+    text-align: center;
+}
+
+.form-card i.fa-circle-check {
+    display: block;
+    margin: 0 auto 15px;
+}
+
+/* Responsive Grid for Signup */
+@media (max-width: 800px) {
+    .grid-form { grid-template-columns: 1fr; }
+    .full-width, .divider, .footer { grid-column: span 1; }
+    .wide-card { max-width: 420px; }
+}

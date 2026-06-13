@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Modern Auth</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+
+    <div class="container">
+        <div class="form-card text-center">
+            <div class="header">
+                <i class="fas fa-circle-check" style="font-size: 3rem; color: #10b981; margin-bottom: 20px;"></i>
+                <h2>Welcome to my page!</h2>
+                <p>You have successfully authenticated into your dashboard.</p>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <button onclick="window.location.href='login.html'" class="btn-primary">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
